@@ -1,0 +1,314 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    background-color: #FFF1F4;
+    color: #592F40;
+    margin: 0;
+    padding: 25px 50px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+h1 {
+    font-family: "Henny Penny", cursive;
+    font-size: 76px;
+    font-weight: 400;
+    color: #BB5276;
+    margin: 10px 0 25px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+#instructions h2 {
+    font-family: "Henny Penny", cursive;
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+button, nav a, nav label, .play {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: transparent;
+    color: #592F40;
+    border: 2px solid #BB5276;
+    border-radius: 30px;
+    padding: 10px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover, nav a:hover, nav label:hover {
+    background-color: #FAD2DF;
+    transform: translateY(-2px);
+}
+
+#sound {
+    position: absolute;
+    opacity: 0;
+}
+
+.sound-off {
+    display: none;
+}
+
+#sound:checked + label .sound-on {
+    display: none;
+}
+
+#sound:checked + label .sound-off {
+    display: inline;
+}
+
+#sound:focus + label {
+    outline: 2px solid #592F40;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.player {
+    background-color: #FAD2DF;
+    border-radius: 25px;
+    padding: 25px;
+    width: 280px;
+}
+
+.active {
+    background-color: #E994AD;
+}
+
+.pig {
+    background-color: #FFF1F4;
+    border: 2px dashed #BB5276;
+    border-radius: 15px;
+    width: 150px;
+    height: 150px;
+    margin: 20px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #BB5276;
+}
+
+.score {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.turn {
+    margin-top: 20px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.active .turn {
+    background-color: #BB5276;
+    color: white;
+    border-radius: 25px;
+}
+
+.game-area {
+    width: 260px;
+}
+
+#gamecontrol h2 {
+    font-size: 20px;
+}
+
+.dice {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.dice span {
+    font-size: 90px;
+    color: #BB5276;
+    line-height: 1;
+}
+
+#game p {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+#actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#roll, .play {
+    background-color: #BB5276;
+    color: white;
+}
+
+#roll:hover, .play:hover {
+    background-color: #A64365;
+}
+
+footer {
+    margin-top: 25px;
+}
+
+#startgame {
+    border: none;
+    text-decoration: underline;
+    color: #BB5276;
+}
+
+#instructions {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(89, 47, 64, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+#instructions:target {
+    display: flex;
+}
+
+#instructions article {
+    background-color: #FFF1F4;
+    border-radius: 25px;
+    padding: 35px;
+    width: 450px;
+    position: relative;
+}
+
+#instructions h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#instructions ol {
+    text-align: left;
+    padding-left: 25px;
+    margin: 20px 0 30px;
+}
+
+#instructions li {
+    margin-bottom: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #BB5276;
+    font-size: 32px;
+    text-decoration: none;
+}
+
+.play {
+    display: inline-block;
+}
+
+
+.player label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.player input {
+    width: 100%;
+    background-color: #FFF1F4;
+    border: 1px solid #BB5276;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    color: #592F40;
+}
+
+.player input:focus {
+    outline: 2px solid #BB5276;
+}
+
+.turn-points {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.player input:disabled {
+    background-color: transparent;
+    border-color: transparent;
+    opacity: 1;
+    color: #592F40;
+}
+
+.player {
+    transition: background-color 0.3s;
+}
+
+.game-area {
+    min-height: 300px;
+}
+
+#game p {
+    min-height: 54px;
+}
+
+.winner {
+    background-color: #E994AD;
+    outline: 3px solid #BB5276;
+}
+
+.winner .turn {
+    background-color: #BB5276;
+    color: white;
+    animation: celebrate 0.8s infinite alternate;
+}
+
+@keyframes celebrate {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
