@@ -23,9 +23,8 @@ h1 {
 }
 
 h2 {
-    font-family: "Nunito Sans", sans-serif;
-    font-size: 24px;
-    font-weight: 800;
+    font-family: "Henny Penny", cursive;
+    font-size: 50px;
 }
 
 #instructions h2 {
@@ -102,16 +101,34 @@ main {
 }
 
 .pig {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
     background-color: #FFF1F4;
-    border: 2px dashed #BB5276;
-    border-radius: 15px;
-    width: 150px;
-    height: 150px;
-    margin: 20px auto 10px;
+    border: 3px solid #BB5276;
+}
+
+.pig-picker {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 5px;
+    margin: 20px 0 10px;
+}
+
+.arrow {
+    background-color: transparent;
+    border: none;
     color: #BB5276;
+    font-size: 24px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.arrow:hover {
+    background-color: transparent;
+    color: #592F40;
 }
 
 .score {
@@ -147,6 +164,11 @@ main {
     justify-content: center;
     gap: 15px;
     margin: 20px 0;
+    transition: transform 0.2s ease;
+}
+
+.dice:hover {
+    transform: scale(1.1) rotate(15deg);
 }
 
 .dice span {

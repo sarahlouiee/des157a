@@ -17,6 +17,13 @@
     const name2 = document.querySelector("#name2");
     const sound = document.querySelector("#sound");
 
+    const pig1 = document.querySelector('#pig1');
+    const pig2 = document.querySelector('#pig2');
+    const prev1 = document.querySelector('#prev1');
+    const next1 = document.querySelector('#next1');
+    const prev2 = document.querySelector('#prev2');
+    const next2 = document.querySelector('#next2');
+
     const rollSound = new Audio("sounds/roll.mp3");
     const loseSound = new Audio("sounds/lose.mp3");
     const winSound = new Audio("sounds/win.mp3");
@@ -24,6 +31,8 @@
     const gameData = {
         dice: ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"],
         players: ["Player 1", "Player 2"],
+        pigs: ['pig1.jpg', 'pig2.jpg', 'pig3.jpg', 'pig4.jpg', 'pig5.jpg', 'pig6.jpg'],
+        selectedPigs: [0, 1],
         score: [0, 0],
         turnScore: 0,
         roll1: 0,
@@ -32,6 +41,35 @@
         index: 0,
         gameEnd: 29
     };
+
+    next1.addEventListener('click', function(){
+        changePig(0,1);
+    });
+    prev1.addEventListener('click', function(){
+        changePig(0,-1);
+    });
+    next2.addEventListener('click', function(){
+        changePig(1,1);
+    });
+    prev2.addEventListener('click', function(){
+        changePig(1,-1);
+    });
+
+    function changePig(player, direction) {
+        gameData.selectedPigs[player] += direction;
+
+        if (gameData.selectedPigs[player] >= gameData.pigs.length) {
+            gameData.selectedPigs[player] = 0;
+        }
+
+        if (gameData.selectedPigs[player] < 0) {
+            gameData.selectedPigs[player] = gameData.pigs.length - 1;
+        }
+
+        pig1.src = 'images/' + gameData.pigs[gameData.selectedPigs[0]];
+        pig2.src = 'images/' + gameData.pigs[gameData.selectedPigs[1]];
+    }
+
 
     let turnTimer;
 
@@ -56,6 +94,10 @@
 
         name1.disabled = true;
         name2.disabled = true;
+        prev1.disabled = true;
+        next1.disabled = true;
+        prev2.disabled = true;
+        next2.disabled = true;
 
         dice[0].textContent = "⚀";
         dice[1].textContent = "⚀";
@@ -175,6 +217,10 @@
 
             name1.disabled = false;
             name2.disabled = false;
+            prev1.disabled = false;
+            next1.disabled = false;
+            prev2.disabled = false;
+            next2.disabled = false;
 
             startGame.textContent = "Play Again";
 
