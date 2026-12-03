@@ -334,3 +334,142 @@ button:disabled {
         transform: scale(1.08);
     }
 }
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 42px;
+        margin: 20px 0;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a, nav label {
+        font-size: 13px;
+        padding: 8px 15px;
+    }
+
+    main {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .player {
+        width: calc(50% - 6px);
+        padding: 15px 8px;
+        border-radius: 18px;
+    }
+
+    #player1 {
+        order: 1;
+    }
+
+    #player2 {
+        order: 2;
+    }
+
+    .game-area {
+        order: 3;
+        width: 100%;
+        min-height: auto;
+        margin-top: 15px;
+    }
+
+    .player input {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    .pig {
+        width: 65%;
+        max-width: 120px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .pig-picker {
+        gap: 2px;
+        margin: 15px 0 10px;
+    }
+
+    .arrow {
+        font-size: 18px;
+        padding: 4px;
+    }
+
+    .score {
+        font-size: 48px;
+    }
+
+    .player p {
+        font-size: 13px;
+    }
+
+    .player .score {
+        font-size: 48px;
+    }
+
+    .turn {
+        font-size: 12px;
+        margin-top: 10px;
+        padding: 6px;
+    }
+
+    .turn-points {
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .dice {
+        margin: 15px 0;
+    }
+
+    .dice span {
+        font-size: 75px;
+    }
+
+    #game p {
+        font-size: 16px;
+        min-height: auto;
+        margin: 15px 0;
+    }
+
+    #actions {
+        width: 100%;
+        max-width: 320px;
+        margin: auto;
+    }
+
+    #actions button {
+        padding: 14px;
+    }
+
+    #instructions article {
+        width: 90%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 25px;
+    }
+
+    #instructions h2 {
+        font-size: 28px;
+    }
+
+    #instructions li {
+        font-size: 14px;
+    }
+
+    footer {
+        margin-top: 15px;
+    }
+}
