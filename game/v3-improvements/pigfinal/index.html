@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game of Pig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="#instructions">How to Play</a>
+
+            <input type="checkbox" id="sound">
+            <label for="sound">
+                <span class="sound-on">Sound On</span>
+                <span class="sound-off">Sound Off</span>
+            </label>
+        </nav>
+
+        <h1>Game of Pig</h1>
+    </header>
+
+    <main>
+        <section class="player active" id="player1">
+            <label for="name1">Player 1</label>
+            <input type="text" id="name1" value="Player 1" maxlength="15">
+
+            <div class="pig-picker">
+                <button class="arrow" id="prev1" type="button" aria-label="Previous pig!">&#10094;</button>
+                <img src="images/pig1.jpg" alt="first pig" width="200" height="200" class="pig" id="pig1">
+                <button class="arrow" id="next1" type="button" aria-label="Next pig!">&#10095;</button>
+            </div>
+
+            <p class="score" id="score1">0</p>
+            <p>Total Score</p>
+            <p class="turn-points">Turn Points: 0</p>
+            <p class="turn">Your Turn</p>
+        </section>
+
+        <section class="game-area">
+            <section id="gamecontrol">
+                <h2>First to 30!</h2>
+            </section>
+
+            <section id="game">
+                <div class="dice">
+                    <span>&#9856;</span>
+                    <span>&#9857;</span>
+                </div>
+                <p>Player 1's turn!</p>
+            </section>
+
+            <section id="actions">
+                <button id="roll">Roll Dice</button>
+                <button id="pass">Pass Turn</button>
+            </section>
+        </section>
+
+        <section class="player" id="player2">
+            <label for="name2">Player 2</label>
+            <input type="text" id="name2" value="Player 2" maxlength="15">
+
+            <div class="pig-picker">
+                <button class="arrow" id="prev2" type="button" aria-label="Previous pig!">&#10094;</button>
+                <img src="images/pig2.jpg" alt="first pig" width="200" height="200" class="pig" id="pig2">
+                <button class="arrow" id="next2" type="button" aria-label="Next pig!">&#10095;</button>
+            </div>
+
+            <p class="score" id="score2">0</p>
+            <p>Total Score</p>
+            <p class="turn-points">Turn Points: 0</p>
+            <p class="turn">Waiting</p>
+        </section>
+    </main>
+
+    <footer>
+        <button id="startgame">New Game</button>
+    </footer>
+
+    <section id="instructions">
+        <article>
+            <a href="#" class="close">&times;</a>
+            <h2>How to Play</h2>
+            <p>Race to 30 points, but don't push your luck!</p>
+
+            <ol>
+                <li>Take turns rolling two dice to earn points.</li>
+                <li>Keep rolling to build up your turn score.</li>
+                <li>Pass your turn to secure your earned points.</li>
+                <li>Roll a one and lose all points earned during that turn.</li>
+                <li>Roll two ones and lose your entire score!</li>
+                <li>Roll matching numbers, except ones, to earn 5 bonus points.</li>
+                <li>Reach 30 or more points to trigger the end of the game.</li>
+                <li>If the starting player reaches 30 first, the other player gets one final redemption turn.</li>
+                <li>During redemption, try to match or beat the starting player's score.</li>
+                <li>The player with the higher final score wins. Equal scores result in a draw.</li>
+            </ol>
+
+            <a href="#" class="play">Let's Play!</a>
+        </article>
+    </section>
+</body>
+</html>
