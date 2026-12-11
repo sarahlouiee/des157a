@@ -9,6 +9,7 @@
     const pass = document.querySelector("#pass");
     const message = game.querySelector("p");
     const dice = document.querySelectorAll(".dice span");
+    const clickDice = document.querySelector("#clickdice");
     const scores = document.querySelectorAll(".score");
     const players = document.querySelectorAll(".player");
     const turnPoints = document.querySelectorAll(".turn-points");
@@ -18,21 +19,23 @@
     const sound = document.querySelector("#sound");
     const gameTitle = document.querySelector("#gamecontrol h2");
 
-    const pig1 = document.querySelector('#pig1');
-    const pig2 = document.querySelector('#pig2');
-    const prev1 = document.querySelector('#prev1');
-    const next1 = document.querySelector('#next1');
-    const prev2 = document.querySelector('#prev2');
-    const next2 = document.querySelector('#next2');
+    const pig1 = document.querySelector("#pig1");
+    const pig2 = document.querySelector("#pig2");
+    const prev1 = document.querySelector("#prev1");
+    const next1 = document.querySelector("#next1");
+    const prev2 = document.querySelector("#prev2");
+    const next2 = document.querySelector("#next2");
 
     const rollSound = new Audio("sounds/roll.mp3");
     const loseSound = new Audio("sounds/lose.mp3");
     const winSound = new Audio("sounds/win.mp3");
+    const luckySound = new Audio("sounds/lucky.mp3");
+    const snakeSound = new Audio("sounds/snakeeyes.mp3");
 
     const gameData = {
         dice: ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"],
         players: ["Player 1", "Player 2"],
-        pigs: ['pig1.jpg', 'pig2.jpg', 'pig3.jpg', 'pig4.jpg', 'pig5.jpg', 'pig6.jpg'],
+        pigs: ["pig1.jpg", "pig2.jpg", "pig3.jpg", "pig4.jpg", "pig5.jpg", "pig6.jpg"],
         selectedPigs: [0, 1],
         score: [0, 0],
         turnScore: 0,
@@ -45,19 +48,19 @@
         redemption: false
     };
 
-    next1.addEventListener('click', function () {
+    next1.addEventListener("click", function () {
         changePig(0, 1);
     });
 
-    prev1.addEventListener('click', function () {
+    prev1.addEventListener("click", function () {
         changePig(0, -1);
     });
 
-    next2.addEventListener('click', function () {
+    next2.addEventListener("click", function () {
         changePig(1, 1);
     });
 
-    prev2.addEventListener('click', function () {
+    prev2.addEventListener("click", function () {
         changePig(1, -1);
     });
 
@@ -72,23 +75,28 @@
             gameData.selectedPigs[player] = gameData.pigs.length - 1;
         }
 
-        pig1.src = 'images/' + gameData.pigs[gameData.selectedPigs[0]];
-        pig2.src = 'images/' + gameData.pigs[gameData.selectedPigs[1]];
+        pig1.src = "images/" + gameData.pigs[gameData.selectedPigs[0]];
+        pig2.src = "images/" + gameData.pigs[gameData.selectedPigs[1]];
     }
 
     let turnTimer;
 
     roll.disabled = true;
     pass.disabled = true;
+    clickDice.disabled = true;
+
+    roll.classList.add("hidden");
+    pass.classList.add("hidden");
 
     players[0].classList.remove("active");
     turns[0].textContent = "Waiting";
 
-    message.textContent = "Enter your names to begin!";
+    message.textContent = "Customize your names and pigs!";
     startGame.textContent = "Start Game";
 
     startGame.addEventListener("click", function () {
         clearTimeout(turnTimer);
+        stopSounds();
 
         gameData.players[0] = name1.value.trim() || "Player 1";
         gameData.players[1] = name2.value.trim() || "Player 2";
@@ -101,6 +109,9 @@
 
         gameTitle.textContent = "First to 30!";
 
+        name1.value = gameData.players[0];
+        name2.value = gameData.players[1];
+
         name1.disabled = true;
         name2.disabled = true;
         prev1.disabled = true;
@@ -111,7 +122,11 @@
         dice[0].textContent = "⚀";
         dice[1].textContent = "⚀";
 
+        roll.classList.remove("hidden");
+        pass.classList.remove("hidden");
+
         startGame.textContent = "New Game";
+        startGame.classList.add("restart");
 
         setUpTurn();
     });
@@ -132,12 +147,17 @@
 
         roll.textContent = "Roll Dice";
         roll.disabled = false;
+        clickDice.disabled = false;
         pass.disabled = true;
 
         showCurrentScore();
     }
 
     roll.addEventListener("click", function () {
+        throwDice();
+    });
+
+    clickDice.addEventListener("click", function () {
         throwDice();
     });
 
@@ -156,13 +176,14 @@
             gameData.score[gameData.index] = 0;
             gameData.turnScore = 0;
 
-            playSound(loseSound);
+            playSound(snakeSound);
             showCurrentScore();
 
             roll.disabled = true;
+            clickDice.disabled = true;
             pass.disabled = true;
 
-            turnTimer = setTimeout(switchPlayer, 2000);
+            turnTimer = setTimeout(switchPlayer, 1000);
 
         } else if (gameData.roll1 === 1 || gameData.roll2 === 1) {
             message.textContent = "Oh no! You lost your turn points!";
@@ -173,6 +194,7 @@
             showCurrentScore();
 
             roll.disabled = true;
+            clickDice.disabled = true;
             pass.disabled = true;
 
             turnTimer = setTimeout(switchPlayer, 2000);
@@ -184,9 +206,13 @@
                 message.textContent =
                     `Lucky doubles! You earned ${gameData.rollSum} points!`;
 
+                playSound(luckySound);
+
             } else {
                 message.textContent =
                     `You earned ${gameData.rollSum} points!`;
+
+                playSound(rollSound);
             }
 
             gameData.turnScore += gameData.rollSum;
@@ -194,7 +220,6 @@
             roll.textContent = "Roll Again";
             pass.disabled = false;
 
-            playSound(rollSound);
             checkWinningCondition();
         }
     }
@@ -253,6 +278,7 @@
                     `${gameData.players[gameData.index]} reached ${total} points! The other player gets a redemption turn.`;
 
                 roll.disabled = true;
+                clickDice.disabled = true;
                 pass.disabled = true;
 
                 turnTimer = setTimeout(function () {
@@ -285,8 +311,7 @@
         turns[0].textContent = "Game Over";
         turns[1].textContent = "Game Over";
 
-        rollSound.pause();
-        loseSound.pause();
+        stopSounds();
 
         if (gameData.score[0] > gameData.score[1]) {
             message.textContent =
@@ -315,7 +340,11 @@
         }
 
         roll.disabled = true;
+        clickDice.disabled = true;
         pass.disabled = true;
+
+        roll.classList.add("hidden");
+        pass.classList.add("hidden");
 
         name1.disabled = false;
         name2.disabled = false;
@@ -325,6 +354,7 @@
         next2.disabled = false;
 
         startGame.textContent = "Play Again";
+        startGame.classList.remove("restart");
     }
 
     function showCurrentScore() {
@@ -346,8 +376,17 @@
         turns[gameData.index].textContent = "Your Turn";
     }
 
+    function stopSounds() {
+        rollSound.pause();
+        loseSound.pause();
+        winSound.pause();
+        luckySound.pause();
+        snakeSound.pause();
+    }
+
     function playSound(audio) {
         if (!sound.checked) {
+            stopSounds();
             audio.currentTime = 0;
             audio.play();
         }
@@ -355,9 +394,7 @@
 
     sound.addEventListener("change", function () {
         if (sound.checked) {
-            rollSound.pause();
-            loseSound.pause();
-            winSound.pause();
+            stopSounds();
         }
     });
 

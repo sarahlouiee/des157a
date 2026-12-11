@@ -34,7 +34,7 @@
 
             <div class="pig-picker">
                 <button class="arrow" id="prev1" type="button" aria-label="Previous pig!">&#10094;</button>
-                <img src="images/pig1.jpg" alt="first pig" width="200" height="200" class="pig" id="pig1">
+                <img src="images/pig1.jpg" alt="Player 1 pig" width="200" height="200" class="pig" id="pig1">
                 <button class="arrow" id="next1" type="button" aria-label="Next pig!">&#10095;</button>
             </div>
 
@@ -50,16 +50,18 @@
             </section>
 
             <section id="game">
-                <div class="dice">
-                    <span>&#9856;</span>
-                    <span>&#9857;</span>
-                </div>
-                <p>Player 1's turn!</p>
+                <button class="dice" id="clickdice" type="button" aria-label="Roll both dice">
+                    <span>⚀</span>
+                    <span>⚁</span>
+                </button>
+
+                <p aria-live="polite">Enter your names to begin!</p>
             </section>
 
             <section id="actions">
                 <button id="roll">Roll Dice</button>
                 <button id="pass">Pass Turn</button>
+                <button id="startgame">Start Game</button>
             </section>
         </section>
 
@@ -69,7 +71,7 @@
 
             <div class="pig-picker">
                 <button class="arrow" id="prev2" type="button" aria-label="Previous pig!">&#10094;</button>
-                <img src="images/pig2.jpg" alt="first pig" width="200" height="200" class="pig" id="pig2">
+                <img src="images/pig2.jpg" alt="Player 2 pig" width="200" height="200" class="pig" id="pig2">
                 <button class="arrow" id="next2" type="button" aria-label="Next pig!">&#10095;</button>
             </div>
 
@@ -80,18 +82,15 @@
         </section>
     </main>
 
-    <footer>
-        <button id="startgame">New Game</button>
-    </footer>
-
     <section id="instructions">
         <article>
-            <a href="#" class="close">&times;</a>
+            <a href="#" class="close" aria-label="Close instructions">&times;</a>
             <h2>How to Play</h2>
             <p>Race to 30 points, but don't push your luck!</p>
 
             <ol>
                 <li>Take turns rolling two dice to earn points.</li>
+                <li>Click the dice or the Roll Dice button to roll.</li>
                 <li>Keep rolling to build up your turn score.</li>
                 <li>Pass your turn to secure your earned points.</li>
                 <li>Roll a one and lose all points earned during that turn.</li>
@@ -100,7 +99,7 @@
                 <li>Reach 30 or more points to trigger the end of the game.</li>
                 <li>If the starting player reaches 30 first, the other player gets one final redemption turn.</li>
                 <li>During redemption, try to match or beat the starting player's score.</li>
-                <li>The player with the higher final score wins. Equal scores result in a draw.</li>
+                <li>The player with the higher final score wins. Equal scores result in a draw if the redemption player passes.</li>
             </ol>
 
             <a href="#" class="play">Let's Play!</a>

@@ -27,13 +27,6 @@ h2 {
     font-size: 50px;
 }
 
-#instructions h2 {
-    font-family: "Henny Penny", cursive;
-    font-size: 36px;
-    font-weight: 400;
-    margin-bottom: 10px;
-}
-
 nav {
     display: flex;
     justify-content: flex-end;
@@ -94,6 +87,7 @@ main {
     border-radius: 25px;
     padding: 25px;
     width: 280px;
+    transition: background-color 0.3s;
 }
 
 .active {
@@ -153,6 +147,7 @@ main {
 
 .game-area {
     width: 260px;
+    min-height: 300px;
 }
 
 #gamecontrol h2 {
@@ -163,12 +158,20 @@ main {
     display: flex;
     justify-content: center;
     gap: 15px;
-    margin: 20px 0;
+    margin: 20px auto;
+    padding: 0;
+    border: none;
+    background-color: transparent;
     transition: transform 0.2s ease;
 }
 
 .dice:hover {
+    background-color: transparent;
     transform: scale(1.1) rotate(15deg);
+}
+
+.dice:active {
+    transform: scale(0.95);
 }
 
 .dice span {
@@ -177,9 +180,21 @@ main {
     line-height: 1;
 }
 
+.dice:disabled {
+    opacity: 1;
+    cursor: default;
+    transform: none;
+}
+
+.dice:focus-visible {
+    outline: 2px solid #BB5276;
+    outline-offset: 5px;
+}
+
 #game p {
     margin: 20px 0;
     font-size: 18px;
+    min-height: 54px;
 }
 
 #actions {
@@ -188,23 +203,38 @@ main {
     gap: 12px;
 }
 
-#roll, .play {
+#roll, .play, #startgame {
     background-color: #BB5276;
     color: white;
 }
 
-#roll:hover, .play:hover {
+#roll:hover, .play:hover, #startgame:hover {
     background-color: #A64365;
 }
 
-footer {
-    margin-top: 25px;
+#startgame {
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 24px;
 }
 
-#startgame {
+#startgame.restart {
+    background-color: transparent;
+    color: #BB5276;
     border: none;
     text-decoration: underline;
-    color: #BB5276;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+#startgame.restart:hover {
+    background-color: #FAD2DF;
+}
+
+.hidden {
+    display: none;
 }
 
 #instructions {
@@ -214,6 +244,7 @@ footer {
     background-color: rgba(89, 47, 64, 0.5);
     align-items: center;
     justify-content: center;
+    z-index: 10;
 }
 
 #instructions:target {
@@ -225,13 +256,16 @@ footer {
     border-radius: 25px;
     padding: 35px;
     width: 450px;
+    max-width: 90%;
     max-height: 85vh;
     overflow-y: auto;
     position: relative;
 }
 
 #instructions h2 {
+    font-family: "Henny Penny", cursive;
     font-size: 32px;
+    font-weight: 400;
     margin-bottom: 10px;
 }
 
@@ -302,18 +336,6 @@ button:disabled {
     color: #592F40;
 }
 
-.player {
-    transition: background-color 0.3s;
-}
-
-.game-area {
-    min-height: 300px;
-}
-
-#game p {
-    min-height: 54px;
-}
-
 .winner {
     background-color: #E994AD;
     outline: 3px solid #BB5276;
@@ -322,6 +344,7 @@ button:disabled {
 .winner .turn {
     background-color: #BB5276;
     color: white;
+    border-radius: 25px;
     animation: celebrate 0.8s infinite alternate;
 }
 
@@ -333,6 +356,10 @@ button:disabled {
     to {
         transform: scale(1.08);
     }
+}
+
+footer {
+    margin-top: 25px;
 }
 
 @media screen and (max-width: 768px) {
@@ -366,6 +393,7 @@ button:disabled {
 
     .player {
         width: calc(50% - 6px);
+        min-width: 0;
         padding: 15px 8px;
         border-radius: 18px;
     }
@@ -393,6 +421,7 @@ button:disabled {
     .pig {
         width: 65%;
         max-width: 120px;
+        min-width: 0;
         height: auto;
         aspect-ratio: 1 / 1;
     }
@@ -405,10 +434,6 @@ button:disabled {
     .arrow {
         font-size: 18px;
         padding: 4px;
-    }
-
-    .score {
-        font-size: 48px;
     }
 
     .player p {
@@ -431,7 +456,7 @@ button:disabled {
     }
 
     .dice {
-        margin: 15px 0;
+        margin: 15px auto;
     }
 
     .dice span {
